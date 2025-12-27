@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEGO Supersonic RC</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:wght@400;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    #app {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+    
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+      padding: 2rem;
+    }
+    
+    h1 {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(2rem, 6vw, 4rem);
+      color: #ff6b35;
+      text-shadow: 
+        3px 3px 0 #1a1a2e,
+        -1px -1px 0 #ffdd00,
+        4px 4px 10px rgba(0,0,0,0.5);
+      letter-spacing: 0.1em;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    
+    .subtitle {
+      font-size: 0.9rem;
+      color: #4cc9f0;
+      margin-top: 0.5rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+    
+    .controls-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.6);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    
+    .error-message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 50, 50, 0.9);
+      color: white;
+      padding: 2rem 3rem;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 1.1rem;
+      max-width: 500px;
+    }
+    
+    .loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #4cc9f0;
+      font-size: 1.2rem;
+      letter-spacing: 0.3em;
+    }
+    
+    .loading::after {
+      content: '';
+      animation: dots 1.5s infinite;
+    }
+    
+    @keyframes dots {
+      0%, 20% { content: '.'; }
+      40% { content: '..'; }
+      60%, 100% { content: '...'; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <canvas id="canvas"></canvas>
+    <div class="overlay">
+      <h1>SUPERSONIC RC</h1>
+      <p class="subtitle">Built with WebGPU & LEGO vibes</p>
+    </div>
+    <p class="controls-hint">Drag to orbit • Scroll to zoom</p>
+    <div class="loading" id="loading">Initializing WebGPU</div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
+
